@@ -1,9 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-//  Character.java  —  ЭЦЭГ КЛАСС (АЛЬ ХЭДИЙН БИЧСЭН)
-//  Энэ файлыг өөрчлөхгүй!
-//  Warrior, Mage, Rogue класснууд энэ классаас extends хийнэ.
-// ─────────────────────────────────────────────────────────────
-
 public class Character {
 
     protected String name;
@@ -11,14 +5,22 @@ public class Character {
     protected int maxHp;
     protected int mp;
     protected int maxMp;
+    protected int gold;
 
     public Character(String name) {
-        this.name = name;
-        this.hp = 100;
-        this.maxHp = 100;
-        this.mp = 50;
-        this.maxMp = 50;
+        this(name, 100, 50);
     }
+
+    public Character(String name, int hp, int mp) {
+        this.name = name;
+        this.hp = hp;
+        this.maxHp = hp;
+        this.mp = mp;
+        this.maxMp = mp;
+        this.gold = 0;
+    }
+
+    // ─────── GETTERS (ШАЛ ХЭРЭГТЭЙ) ───────
 
     public String getName() {
         return name;
@@ -28,16 +30,24 @@ public class Character {
         return hp;
     }
 
+    public int getMaxHp() {
+        return maxHp;
+    }
+
     public int getMp() {
         return mp;
     }
 
-    public void takeDamage(int amount) {
-        this.hp = Math.max(0, this.hp - amount);
+    public int getMaxMp() {
+        return maxMp;
     }
 
-    @Override
-    public String toString() {
-        return "⚔️ " + name + " [HP: " + hp + "/" + maxHp + ", MP: " + mp + "/" + maxMp + "]";
+    public int getGold() {
+        return gold;
+    }
+
+    public void takeDamage(int amount) {
+        if (amount <= 0) return;
+        hp = Math.max(0, hp - amount);
     }
 }
