@@ -1,24 +1,28 @@
-// ─────── 🟢 Core (60 оноо) ───────
-// Warrior extends Character
+
 
 public class Warrior extends Character {
+    protected boolean shielded;
 
-    // TODO: protected boolean shielded — default false
+    public Warrior(String name) {
+        super(name); // Эцэг классын constructor-ыг заавал эхэнд дуудна
+        this.hp = 150;
+        this.maxHp = 150;
+        this.shielded = false;
+    }
 
-    // TODO: Constructor
-    // public Warrior(String name) {
-    //     super(name);             // <-- эхний мөр заавал байх
-    //     this.hp = 150;
-    //     this.maxHp = 150;
-    // }
+    public void shieldBash() {
+        this.shielded = true;
+    }
 
-    // TODO: shieldBash() → void
-    // - shielded = true (дараагийн takeDamage-ийг хагасладаг)
-
-    // TODO: takeDamage(int amount) → void  [override]
-    // - Хэрэв shielded:
-    //     super.takeDamage(amount / 2);
-    //     shielded = false;
-    // - Үгүй бол:
-    //     super.takeDamage(amount);
+    @Override
+    public void takeDamage(int amount) {
+        if (this.shielded) {
+            // Хамгаалалт идэвхтэй үед damage-ийг 50% бууруулна
+            int reducedDamage = amount / 2;
+            super.takeDamage(reducedDamage);
+            this.shielded = false; // Хамгаалалт нэг удаа ашиглагдаад идэвхгүй болно
+        } else {
+            super.takeDamage(amount);
+        }
+    }
 }
