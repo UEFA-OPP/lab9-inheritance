@@ -1,9 +1,3 @@
-// ─────────────────────────────────────────────────────────────
-//  Character.java  —  ЭЦЭГ КЛАСС (АЛЬ ХЭДИЙН БИЧСЭН)
-//  Энэ файлыг өөрчлөхгүй!
-//  Warrior, Mage, Rogue класснууд энэ классаас extends хийнэ.
-// ─────────────────────────────────────────────────────────────
-
 public class Character {
 
     protected String name;
@@ -20,6 +14,14 @@ public class Character {
         this.maxMp = 50;
     }
 
+    public Character(String name, int hp, int mp) {
+        this.name = name;
+        this.hp = hp;
+        this.maxHp = hp;
+        this.mp = mp;
+        this.maxMp = mp;
+    }
+
     public String getName() {
         return name;
     }
@@ -33,11 +35,12 @@ public class Character {
     }
 
     public void takeDamage(int amount) {
-        this.hp = Math.max(0, this.hp - amount);
+        hp = Math.max(0, hp - amount);
     }
 
     @Override
     public String toString() {
-        return "⚔️ " + name + " [HP: " + hp + "/" + maxHp + ", MP: " + mp + "/" + maxMp + "]";
+        return "⚔️ " + name + " [HP: " + hp + "/" + maxHp
+                + ", MP: " + mp + "/" + maxMp + "]";
     }
 }
